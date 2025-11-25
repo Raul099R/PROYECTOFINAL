@@ -1,0 +1,34 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RR.Views.Principal"
+             Title="Registro de Productos">
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="15">
+
+            <Entry x:Name="NombreEntry" Placeholder="Nombre del producto" />
+
+            <Entry x:Name="DescripcionEntry" Placeholder="Descripción" />
+
+            <!-- Campo para Precio -->
+            <Entry x:Name="PrecioEntry" Placeholder="Precio unitario" Keyboard="Numeric" />
+
+            <!-- Campo para Cantidad -->
+            <Entry x:Name="CantidadEntry" Placeholder="Cantidad disponible" Keyboard="Numeric" />
+
+            <Image x:Name="ProductoImage" HeightRequest="200" BackgroundColor="#EEE" />
+
+            <Button Text="Tomar Foto" Clicked="OnTakePhotoClicked" />
+
+            <Button Text="Guardar Producto" Clicked="OnSaveProductoClicked" />
+
+            <Button Text="Ver Productos" Clicked="BtnVerProductos_Clicked" />
+
+            <Button Text="Agregar Cliente" Clicked="BtnAgregarCliente_Clicked" />
+
+            <Button Text="Registrar Venta" 
+                BackgroundColor="Green" 
+                TextColor="White" 
+                Clicked="OnRegistrarVentaClicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

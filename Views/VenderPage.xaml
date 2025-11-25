@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RR.Views.VenderPage"
+             Title="VenderPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Cliente:"/>
+            <Picker x:Name="pickerCliente" Title="Seleccionar Cliente" />
+
+            <Label Text="Producto:"/>
+            <Picker x:Name="pickerProducto" Title="Seleccionar Producto" />
+
+            <Entry x:Name="txtCantidad" Placeholder="Cantidad" Keyboard="Numeric" />
+
+            <Button Text="Agregar al carrito" Clicked="OnAgregarClicked" />
+            <CollectionView x:Name="carritoView" HeightRequest="200">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <HorizontalStackLayout>
+                            <Label Text="{Binding Producto.Nombre}" WidthRequest="150"/>
+                            <Label Text="{Binding Cantidad}" WidthRequest="70"/>
+                            <Label Text="{Binding Subtotal, StringFormat='{}{0:C}'}" WidthRequest="100"/>
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label x:Name="lblTotal" Text="Total: $0.00" FontSize="18" FontAttributes="Bold"/>
+
+            <Button Text="Finalizar Venta" BackgroundColor="Green" TextColor="White" Clicked="OnFinalizarClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

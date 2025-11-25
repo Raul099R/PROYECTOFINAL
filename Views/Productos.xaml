@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:RR.Models"
+    x:Class="RR.Views.Productos"
+    Title="Productos">
+
+    <VerticalStackLayout Padding="10" Spacing="10">
+
+        <CollectionView
+            x:Name="ProductosCollectionView"
+            SelectionMode="Single"
+            SelectionChanged="OnProductoSeleccionado"
+            HeightRequest="400">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Producto">
+                    <Border Stroke="Gray" StrokeThickness="1" Padding="10" Margin="5">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <StackLayout Orientation="Horizontal" Spacing="10">
+                            <Image Source="{Binding FotoPath}" WidthRequest="80" HeightRequest="80" Aspect="AspectFill"/>
+                            <StackLayout VerticalOptions="Center">
+                                <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="Medium"/>
+                                <Label Text="{Binding Descripcion}" FontSize="Small"/>
+                                <Label Text="{Binding Cantidad, StringFormat='Cantidad: {0}'}" FontSize="Small" TextColor="Gray"/>
+                            </StackLayout>
+                        </StackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Botones para Editar / Borrar -->
+        <HorizontalStackLayout x:Name="BotonesAccionLayout" IsVisible="False" Spacing="15" HorizontalOptions="Center">
+            <Button Text="Editar" Clicked="BtnEditar_Clicked" />
+            <Button Text="Borrar" Clicked="BtnBorrar_Clicked" BackgroundColor="#d9534f" TextColor="White" />
+            <Button Text="Cancelar" Clicked="BtnCancelar_Clicked" BackgroundColor="#6c757d" TextColor="White" />
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+
+</ContentPage>
