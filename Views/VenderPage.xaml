@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RR.Views.VenderPage"
+             Title="VenderPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Selección de cliente -->
+            <Label Text="Cliente:"/>
+            <Picker x:Name="pickerCliente" Title="Seleccionar Cliente" />
+
+            <!-- Selección de producto -->
+            <Label Text="Producto:"/>
+            <Picker x:Name="pickerProducto" Title="Seleccionar Producto" />
+
+            <!-- Cantidad a agregar -->
+            <Entry x:Name="txtCantidad" Placeholder="Cantidad" Keyboard="Numeric" />
+
+            <!-- Botón agregar al carrito -->
+            <Button Text="Agregar al carrito" Clicked="OnAgregarClicked" />
+
+            <!-- Carrito -->
+            <CollectionView x:Name="carritoView" HeightRequest="200">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="{Binding Producto.Nombre}" WidthRequest="120"/>
+                            <Label Text="{Binding Cantidad}" WidthRequest="60"/>
+                            <Label Text="{Binding PrecioUnitario, StringFormat='{}{0:C}'}" WidthRequest="80"/>
+                            <Label Text="{Binding Subtotal, StringFormat='{}{0:C}'}" WidthRequest="80"/>
+                            <Label Text="{Binding IVA, StringFormat='{}{0:C}'}" WidthRequest="80"/>
+                            <Label Text="{Binding Total, StringFormat='{}{0:C}'}" WidthRequest="80"/>
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Totales generales -->
+            <Label x:Name="lblSubtotal" Text="Subtotal: $0.00" FontSize="16" FontAttributes="Bold"/>
+            <Label x:Name="lblIVA" Text="IVA 15%: $0.00" FontSize="16" FontAttributes="Bold"/>
+            <Label x:Name="lblTotal" Text="Total: $0.00" FontSize="18" FontAttributes="Bold"/>
+
+            <!-- Botón finalizar venta -->
+            <Button Text="Finalizar Venta" BackgroundColor="Green" TextColor="White" Clicked="OnFinalizarClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="RR.Views.EditarProducto"
+    Title="Editar Producto">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Entry x:Name="NombreEntry" Placeholder="Nombre del producto" />
+            <Entry x:Name="DescripcionEntry" Placeholder="Descripción" />
+            <Entry x:Name="CantidadEntry" Placeholder="Cantidad" Keyboard="Numeric" />
+
+            <Button Text="Guardar Cambios" Clicked="BtnGuardar_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

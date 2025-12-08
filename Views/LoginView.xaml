@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RR.Views.LoginView"
+             Title="LoginView">
+    <Grid RowDefinitions=".3*,.7*">
+        <Image Aspect="AspectFill" Source="inicio.png"/>
+        <Grid BackgroundColor="#4f3f9b" Opacity=".9"/>
+        <Grid ColumnDefinitions="*,*">
+            <Image Aspect="AspectFit"
+                   HeightRequest="120"
+                   Source="logo.png"/>
+        </Grid>
+        <Grid Grid.Row="1">
+            <RoundRectangle
+                Margin="-5,-30,-5,-2"
+                CornerRadius="30,30,0,0"
+                Fill="White"/>
+            <VerticalStackLayout Margin="30,0,30,0">
+            <Label
+                FontAttributes="Bold"
+                FontFamily="bold"
+                FontSize="Medium"
+                Text="BIENVENIDOS!"
+                TextColor="#2d2d2d"/>
+            <Label
+                FontFamily="medium"
+                Text="Inicia sesión para continuar"
+                TextColor="#a3a3a4"/>
+                <Grid Margin="0,30,0,0" ColumnDefinitions=".2*,.8*">
+                    <RoundRectangle
+                        BackgroundColor="#EDEBF6"
+                        CornerRadius="10"
+                        HeightRequest="60"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        WidthRequest="60"/>
+                    <Image 
+                        Source="mail.png" 
+                        HorizontalOptions="Center" 
+                        WidthRequest="44" 
+                        HeightRequest="44" />
+                    <Entry
+                        x:Name="CorreoEntry"
+                        Grid.Column="1"
+                        Placeholder="Correo Electrónico"
+                        VerticalOptions="Center"/>
+                </Grid>
+                <Grid Margin="0,30,0,0" ColumnDefinitions=".2*,.8*">
+                    <RoundRectangle
+                        BackgroundColor="#EDEBF6"
+                        CornerRadius="10"
+                        HeightRequest="60"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        WidthRequest="60"/>
+                    <Image 
+                        Source="key.png" 
+                        HorizontalOptions="Center" 
+                        WidthRequest="44" 
+                        HeightRequest="44" />
+                    <Entry
+                        x:Name="ClaveEntry"
+                        Grid.Column="1"
+                        Placeholder="Clave"
+                        IsPassword="True"
+                        VerticalOptions="Center"/>
+                </Grid>
+                <Button
+                    x:Name="BtnIniciarSesion"
+                    Margin="0,20,0,0"
+                    BackgroundColor="#4f3f9b"
+                    HeightRequest="60"
+                    Text="Iniciar Sesión"
+                    TextColor="#FBF6FD"
+                    Clicked="BtnIniciarSesion_Clicked" />
+                <Label
+                    Margin="0,20,0,-10"
+                    HorizontalOptions="Center"
+                    Text="Olvidaste tu contraseña?"
+                    TextColor="Blue"
+                    TextDecorations="Underline">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnOlvideContrasenaTapped"/>
+                    </Label.GestureRecognizers>
+                </Label>
+                <Button
+                    x:Name="BtnRegistrarse"
+                    Margin="0,20,0,0"
+                    BackgroundColor="Blue"
+                    HeightRequest="60"
+                    Text="Registrate"
+                    TextColor="#FBF6FD"
+                    Clicked="BtnRegistrarse_Clicked" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid> 
+</ContentPage>
